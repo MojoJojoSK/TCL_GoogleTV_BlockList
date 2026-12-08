@@ -1,0 +1,10 @@
+# blocklists.txt
+# One blocklist URL per line
+# Lines starting with # are ignored
+
+# TCL Google TV / Android TV Blocklist (this repo)
+https://raw.githubusercontent.com/MojoJojoSK/TCL_GoogleTV_BlockList/main/nextdns-denylist.txt
+
+# Example additional blocklists (uncomment to enable):
+# https://raw.githubusercontent.com/ph00lt0/blocklist/master/domains.txt
+# https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/pro.txt
