@@ -123,7 +123,16 @@ jobs:
             export NEXTDNS_API_KEY="$api_key_value"
 
             echo "Fetching all profiles for account $account_num..."
-            profiles=$(nextdnsctl profile-list 2>/dev/null | grep -oP '^[a-z0-9]+(?=:)' | grep -v '^$')
+            profiles=$(nextdnsctl profile-list 2>&1 | grep -oP '^[a-z0-9]+(?=:)' | grep -v '^$')
+            profile_list_exit=$?
+            if [ $profile_list_exit -ne 0 ]; then
+              echo "::error::nextdnsctl profile-list failed (exit $profile_list_exit). Check API key."
+              echo "Raw output:"
+              nextdnsctl profile-list 2>&1 | head -20
+              total_failed=1
+              account_num=$((account_num + 1))
+              continue
+            fi
 
             if [ -z "$profiles" ]; then
               echo "::warning::No profiles found for account $account_num"
