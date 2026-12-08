@@ -1,0 +1,97 @@
+# TCL Google TV / Android TV — NextDNS Denylist
+# Generated from: tcl-tv-despy, PCTestAdmin/tv-blocklist, fightback-consumer-tv, dimitarmartinov/TCL_TVs_blocklist
+# Blocks: TCL telemetry/ads, Samba TV ACR, Google TV platform telemetry, third-party ad networks
+# Safe: Does NOT block Play Store, updates, DRM, streaming apps, sign-in, NTP, cert validation
+# Last updated: 2026
+
+# ===== TCL / Leiniao / Cedock (Telemetry, Ads, Push, Analytics) =====
+leiniao.com
+my7v.com
+tclking.com
+tcljd.com
+tcloudfamily.com
+tcllauncher.com
+cedock.com
+huan.tv
+tclai.top
+ffalcon.cn
+tclchannel.com
+
+# ===== Samba TV / ACR (Automatic Content Recognition) =====
+samba.tv
+sambatv.com
+alphonso.tv
+flingo.tv
+api.thetake.com
+yumenetworks.com
+control.tvinteractive.tv
+control2.tvinteractive.tv
+mcp.tvinteractive.tv
+tvmeta-dynamic.tvinteractive.tv
+control-zoo-dai-default.tvinteractive.tv
+secure-eu.imrworldwide.com
+dis.inscape.tv
+api.cid.samba.tv
+events.cid.samba.tv
+platform.cid.samba.tv
+preferences.cid.samba.tv
+
+# ===== TCL-Specific Ad / Content Push Subdomains =====
+cmp-ads.api.leiniao.com
+file-hw-ads-o.api.leiniao.com
+hwads-o.api.leiniao.com
+ffalconnow-us.api.leiniao.com
+bmtchannel-o.api.leiniao.com
+hwpreins-o.api.leiniao.com
+hwapps-o.api.leiniao.com
+
+# ===== TCL Telemetry / Logging / Push Channels =====
+on-hweudc-o.api.leiniao.com
+hweudc-o.api.leiniao.com
+analysis.leiniao.com
+hwmsg-as1-azure-usa-o.api.leiniao.com
+hwmsg-as2-azure-usa-o.api.leiniao.com
+hwmsg-as3-azure-usa-o.api.leiniao.com
+hwmsg-as4-azure-usa-o.api.leiniao.com
+hwmsg-as5-azure-usa-o.api.leiniao.com
+hwmsg-as6-azure-usa-o.api.leiniao.com
+hwmsg-as5-o.api.leiniao.com
+hwmsg-as8-o.api.leiniao.com
+hwmsg-as15-o.api.leiniao.com
+hwmsg-as17-o.api.leiniao.com
+eu-newuser-tcl.cedock.com
+na-newuser-tcl.cedock.com
+on-hwtcs-o.api.leiniao.com
+
+# ===== Third-Party Ad / Analytics Networks (TV-Side) =====
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+app-measurement.com
+admob-gmats.uc.r.appspot.com
+smaato.com
+smaato.net
+smartclip.tv
+smartclip.net
+spotx.tv
+spotxchange.com
+firebase-settings.crashlytics.com
+t-channel-1a080.firebaseio.com
+bugly.qq.com
+bugly.qcloud.com
+googleads.g.doubleclick.net
+securepubads.g.doubleclick.net
+partnerad.l.doubleclick.net
+2mdn.net
+static.doubleclick.net
+pagead2.googlesyndication.com
+imasdk.googleapis.com
+
+# ===== Google TV Platform Telemetry (3 Verified Hostnames) =====
+androidtvchannels-pa.googleapis.com
+androidtvlauncherxfe-pa.googleapis.com
+androidtvwatsonfe-pa.googleapis.com
+
+# ===== Crashlytics / Firebase Telemetry (TV Apps) =====
+crashlyticsreports-pa.googleapis.com
+settings.crashlytics.com
