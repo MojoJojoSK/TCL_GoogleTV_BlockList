@@ -1,5 +1,5 @@
 # update-nextdns.yml
-URL: https://raw.githubusercontent.com/ph00lt0/custom-blocklists-nextdns-updater/main/.github/workflows/update-nextdns.yml
+# URL: https://raw.githubusercontent.com/ph00lt0/custom-blocklists-nextdns-updater/main/.github/workflows/update-nextdns.yml
 
 name: Update NextDNS Denylist
 
@@ -33,6 +33,11 @@ jobs:
           NEXTDNS_ACCOUNT_3_API_KEY: ${{ secrets.NEXTDNS_ACCOUNT_3_API_KEY }}
           NEXTDNS_ACCOUNT_4_API_KEY: ${{ secrets.NEXTDNS_ACCOUNT_4_API_KEY }}
           NEXTDNS_ACCOUNT_5_API_KEY: ${{ secrets.NEXTDNS_ACCOUNT_5_API_KEY }}
+          NEXTDNS_ACCOUNT_1_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_1_PROFILE }}
+          NEXTDNS_ACCOUNT_2_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_2_PROFILE }}
+          NEXTDNS_ACCOUNT_3_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_3_PROFILE }}
+          NEXTDNS_ACCOUNT_4_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_4_PROFILE }}
+          NEXTDNS_ACCOUNT_5_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_5_PROFILE }}
         run: |
           LISTS_FILE="blocklists.txt"
 
@@ -101,9 +106,14 @@ jobs:
               break
             fi
 
+            # Get optional profile filter for this account
+            profile_filter_var="NEXTDNS_ACCOUNT_${account_num}_PROFILE"
+            profile_filter=${!profile_filter_var}
+
             echo ""
             echo "================================"
             echo "Processing account $account_num"
+            [ -n "$profile_filter" ] && echo "Profile filter: $profile_filter"
             echo "================================"
 
             export NEXTDNS_API_KEY="$api_key_value"
@@ -119,6 +129,23 @@ jobs:
 
             echo "Found profiles:"
             echo "$profiles"
+            echo ""
+
+            # Filter profiles if profile_filter is set
+            if [ -n "$profile_filter" ]; then
+              # Check if the specified profile exists
+              if echo "$profiles" | grep -qx "$profile_filter"; then
+                profiles="$profile_filter"
+                echo "Filtered to single profile: $profiles"
+              else
+                echo "::error::Profile '$profile_filter' not found in account $account_num"
+                echo "Available profiles:"
+                echo "$profiles"
+                total_failed=1
+                account_num=$((account_num + 1))
+                continue
+              fi
+            fi
             echo ""
 
             account_failed=0
