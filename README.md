@@ -123,3 +123,47 @@ nextdnsctl denylist import AggressiveBlock nextdns-denylist.txt
 - [PCTestAdmin/tv-blocklist](https://github.com/PCTestAdmin/tv-blocklist) — protection/block lists
 - [dgomesbr/fightback-consumer-tv](https://github.com/dgomesbr/fightback-consumer-tv) — vendor endpoint docs
 - [dimitarmartinov/TCL_TVs_blocklist](https://github.com/dimitarmartinov/TCL_TVs_blocklist) — tested TCL blocklist
+
+---
+
+## 🤖 Agent Instructions (for future updates)
+
+### When asked to update the blocklist domains:
+
+**1. Read this README first** — understand what's blocked vs. allowed (see "What Gets Blocked" / "What Stays Allowed" sections)
+
+**2. Source new domains from these verified repos:**
+- `tcl-tv-despy` (aviv0404) — REA telemetry, ADB debloat, DNS blocklists
+- `PCTestAdmin/tv-blocklist` — Strict list + protection list
+- `fightback-consumer-tv` (dgomesbr) — Per-vendor endpoints with breakage notes
+- `dimitarmartinov/TCL_TVs_blocklist` — Tested on TCL C8L
+- `Dvalin21/OEM-Block-list-Adguardhome` — Unified 2026 blocklist
+- `hagezi/dns-blocklists` — Community lists
+
+**3. Update `nextdns-denylist.txt`:**
+- One domain per line (no wildcards needed; NextDNS expands)
+- Group by category with comments (`# ===== Category =====`)
+- Keep "What Stays Allowed" domains OUT — verify against protection lists
+- Update "Last updated" date at top of README
+
+**4. Test locally before committing:**
+```bash
+# In repo root
+uv venv .test && source .test/bin/activate && uv pip install nextdnsctl
+nextdnsctl auth login  # or NEXTDNS_API_KEY="..." nextdnsctl ...
+nextdnsctl denylist import AggressiveBlock nextdns-denylist.txt --dry-run
+```
+
+**5. Commit & push:**
+```bash
+git add nextdns-denylist.txt README.md
+git commit -m "Update blocklist: <summary of changes> (YYYY-MM-DD)"
+git push
+```
+The GitHub Action will auto-sync to NextDNS on next run (or trigger manually).
+
+**6. Adding new source lists:**
+- Add URL to `blocklists.txt` (one per line, `#` for comments)
+- Workflow merges, dedupes, and cleans stale domains automatically
+
+**Key principle:** When in doubt, **allow** — false positives break streaming/apps; false negatives just leak telemetry. Cross-reference with PCTestAdmin's `never-block.txt` and `upstream/*.allow.txt`.
