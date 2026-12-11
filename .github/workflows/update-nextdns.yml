@@ -43,6 +43,8 @@ jobs:
           NEXTDNS_ACCOUNT_4_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_4_PROFILE }}
           NEXTDNS_ACCOUNT_5_PROFILE: ${{ secrets.NEXTDNS_ACCOUNT_5_PROFILE }}
         run: |
+          set -o pipefail
+
           LISTS_FILE="blocklists.txt"
 
           if [ ! -f "$LISTS_FILE" ]; then
@@ -123,16 +125,19 @@ jobs:
             export NEXTDNS_API_KEY="$api_key_value"
 
             echo "Fetching all profiles for account $account_num..."
-            profiles=$(nextdnsctl profile-list 2>/dev/null | grep -oP '^[a-z0-9]+(?=:)' | grep -v '^$')
+            # Capture nextdnsctl output and exit code separately
+            profile_output=$(nextdnsctl profile list 2>&1)
             profile_list_exit=$?
             if [ $profile_list_exit -ne 0 ]; then
-              echo "::error::nextdnsctl profile-list failed (exit $profile_list_exit). Check API key."
+              echo "::error::nextdnsctl profile list failed (exit $profile_list_exit). Check API key."
               echo "Raw output:"
-              nextdnsctl profile-list 2>&1 | head -20
+              echo "$profile_output" | head -20
               total_failed=1
               account_num=$((account_num + 1))
               continue
             fi
+
+            profiles=$(echo "$profile_output" | grep -oP '^[a-z0-9]+(?=:)' | grep -v '^$')
 
             if [ -z "$profiles" ]; then
               echo "::warning::No profiles found for account $account_num"
