@@ -142,7 +142,10 @@ jobs:
               continue
             fi
 
-            profiles=$(echo "$profile_output" | grep -oP '^[a-z0-9]+(?=:)' | grep -v '^$')
+            # Extract profile IDs and names (format: "ID  Name")
+            profile_data=$(echo "$profile_output" | grep -E '^[a-z0-9]+  ' | sed 's/  */\t/')
+            profiles=$(echo "$profile_data" | cut -f1)
+            profile_names=$(echo "$profile_data" | cut -f2)
 
             if [ -z "$profiles" ]; then
               echo "::warning::No profiles found for account $account_num"
@@ -151,19 +154,20 @@ jobs:
             fi
 
             echo "Found profiles:"
-            echo "$profiles"
+            echo "$profile_data"
             echo ""
 
-            # Filter profiles if profile_filter is set
+            # Filter profiles if profile_filter is set (match by ID or name)
             if [ -n "$profile_filter" ]; then
-              # Check if the specified profile exists
-              if echo "$profiles" | grep -qx "$profile_filter"; then
-                profiles="$profile_filter"
+              # Check if the specified profile exists (by ID or name)
+              matched_id=$(echo "$profile_data" | awk -F'\t' -v filter="$profile_filter" '$1 == filter || $2 == filter {print $1; exit}')
+              if [ -n "$matched_id" ]; then
+                profiles="$matched_id"
                 echo "Filtered to single profile: $profiles"
               else
                 echo "::error::Profile '$profile_filter' not found in account $account_num"
-                echo "Available profiles:"
-                echo "$profiles"
+                echo "Available profiles (ID  Name):"
+                echo "$profile_data"
                 total_failed=1
                 account_num=$((account_num + 1))
                 continue
