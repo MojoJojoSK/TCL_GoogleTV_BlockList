@@ -112,6 +112,8 @@ jobs:
               break
             fi
 
+            echo "DEBUG: API key length: ${#api_key_value}"
+
             # Get optional profile filter for this account
             profile_filter_var="NEXTDNS_ACCOUNT_${account_num}_PROFILE"
             profile_filter=${!profile_filter_var}
@@ -128,6 +130,9 @@ jobs:
             # Capture nextdnsctl output and exit code separately
             profile_output=$(nextdnsctl profile list 2>&1)
             profile_list_exit=$?
+            echo "DEBUG: nextdnsctl exit code: $profile_list_exit"
+            echo "DEBUG: nextdnsctl output: $profile_output"
+            
             if [ $profile_list_exit -ne 0 ]; then
               echo "::error::nextdnsctl profile list failed (exit $profile_list_exit). Check API key."
               echo "Raw output:"
